@@ -9,10 +9,17 @@ router = APIRouter(prefix="/scores", tags=["scores"])
 
 
 @router.post("")
-def create_score(data: ScoreCreate, db: Session = Depends(get_db), user = Depends(get_current_user)):
+def create_score(
+    data: ScoreCreate,
+    db: Session = Depends(get_db),
+    user=Depends(get_current_user)
+):
     return ScoreService(db).create(user.id, data.seconds, data.board_size)
 
 
 @router.get("/ranking", response_model=list[ScoreResponse])
-def ranking(db: Session = Depends(get_db), user = Depends(get_current_user)):
+def ranking(
+    db: Session = Depends(get_db),
+    user=Depends(get_current_user)
+):
     return ScoreService(db).ranking()
